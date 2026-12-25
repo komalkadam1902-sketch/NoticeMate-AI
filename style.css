@@ -1,0 +1,10 @@
+body{margin:0;font-family:"Segoe UI","Noto Sans Devanagari",sans-serif;background:#eef1f6;color:#172033;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#1d3a6e;color:#fff;border-bottom:5px solid #e8a317}
+h1{margin:0;font-family:Georgia,serif}h2{margin-top:0;font-size:1.15rem}
+main{max-width:760px;margin:auto;padding:16px}
+section{background:#fff;border:1px solid #cbd3e1;padding:18px;margin-bottom:16px}
+select,input,textarea,button{font:inherit;padding:8px;margin:4px 4px 4px 0}
+textarea,#q{width:100%;box-sizing:border-box}
+button{background:#e8a317;border:0;color:#172033;font-weight:600;cursor:pointer}
+.cite{display:inline-block;font-size:.8rem;border:1px solid #1d3a6e;color:#1d3a6e;padding:0 6px;margin-left:6px}
+.msg{padding:8px 12px;margin:6px 0;background:#eef1f6;overflow-wrap:anywhere}.me{background:#dce6fa;text-align:right}

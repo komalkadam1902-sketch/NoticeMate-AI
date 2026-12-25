@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoticeMate AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>NoticeMate AI</h1><button id="lang">हिन्दी</button></header>
+<main>
+<section>
+  <h2 data-t="pick"></h2>
+  <select id="scheme"></select>
+  <input type="file" id="file" accept=".txt,.pdf">
+  <textarea id="doc" rows="10"></textarea>
+  <button id="process" data-t="process"></button>
+</section>
+<div id="results" hidden>
+  <section><h2 data-t="summary"></h2><div id="summaryBox"></div></section>
+  <section><h2 data-t="elig"></h2>
+    <input id="age" type="number" min="1"><input id="income" type="number" min="0">
+    <select id="cat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option></select>
+    <button id="check" data-t="check"></button><ul id="eligOut"></ul>
+  </section>
+  <section><h2 data-t="ask"></h2><div id="chat"></div>
+    <input id="q"><button id="send" data-t="send"></button>
+  </section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
