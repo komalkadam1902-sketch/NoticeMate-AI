@@ -29,7 +29,7 @@ const RULES={
   rules:/eligib|\bage\b|income|category|पात्र/i, docs:/document|certificate|aadhaar|passbook/i,
   date:/last date|deadline|closing date|apply by|अंतिम तारीख/i, portal:/https?:\/\/|www\.|portal/i
 };
-const find = k => units.filter(u=>RULES[k].test(u.en) || (["rules","docs"].includes(k) && RULES[k].test(u.head)));
+const find = k => units.filter(u=>RULES[k].test(u.en) || (["rules","docs"].includes(k) && RULES[k].test(u.head))).filter(u=>k!=="rules" || !/document/i.test(u.head));
 
 function summary(){
   const box=$("summaryBox");box.textContent="";
@@ -56,7 +56,7 @@ const words = s => (s.toLowerCase().match(/[a-z0-9\u0900-\u097F]+/g)||[]).filter
 
 function answer(q){
   const intent=INTENTS.find(i=>i[0].test(q));
-  if(intent) return units.filter(u=>intent[1].test(u.en)||intent[1].test(u.head)).slice(0,4);
+  if(intent) return units.filter(u=>(intent[1].test(u.en)||intent[1].test(u.head)) && (intent[1]===RULES.docs || !/document/i.test(u.head))).slice(0,4);
   const qw=words(q); if(!qw.length) return [];
   const scored=units.map(u=>{const w=new Set(words(u.en+" "+(u.hi||"")));return [qw.filter(x=>w.has(x)).length,u];}).sort((a,b)=>b[0]-a[0]);
   return scored.filter(s=>s[0]>0 && s[0]>=Math.ceil(qw.length*0.6)).slice(0,2).map(s=>s[1]);
