@@ -2,11 +2,11 @@
 (()=>{
 const css=document.createElement("style");
 css.textContent=`
-#hero{max-width:876px;margin:-55px auto 22px;padding:0 18px}
+#hero{max-width:876px;margin:24px auto 22px;padding:0 18px}
 .stage{display:flex;flex-wrap:wrap;gap:26px;align-items:center;background:#120f33;color:#fff;border-radius:28px;padding:32px;box-shadow:0 24px 60px #120f3355}
 .stage>div{flex:1 1 300px}
 .stage h2{color:#fff;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.2;margin:0 0 12px}
-.paper{position:relative;background:#fffdf5;color:#555;border-radius:8px;padding:22px;transform:rotate(2deg);overflow:hidden;font-family:Georgia,serif;font-size:.9rem}
+.paper{position:relative;background:#fffdf5;color:#555;border-radius:8px;padding:22px;overflow:hidden;font-family:Georgia,serif;font-size:.9rem}
 .paper::after{content:"";position:absolute;left:0;right:0;height:46px;background:linear-gradient(transparent,#ffd1668c,transparent);animation:scan 3.5s linear infinite}
 .chip{display:block;width:fit-content;margin-top:10px;padding:7px 14px;border-radius:30px;background:#4a35d1;color:#fff;font:700 .95rem "Segoe UI",sans-serif;animation:pop .6s both}
 .chip:nth-of-type(2){animation-delay:1s;background:#d6337c}
