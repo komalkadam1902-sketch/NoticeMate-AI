@@ -56,3 +56,25 @@ function render(){
 const base=summary;
 summary=()=>{base();render();};
 })();
+// Eligibility meter and confetti
+;(()=>{
+  const out=$("eligOut");
+  const meter=document.createElement("div");
+  out.before(meter);
+  $("check").addEventListener("click",()=>{
+    const marks=[...out.querySelectorAll("li")].map(li=>li.textContent[0]);
+    const pass=marks.filter(m=>m==="✅").length;
+    const total=marks.filter(m=>"✅❌❔".includes(m)).length;
+    const pct=total?Math.round(pass*100/total):0;
+    const color=pct===100?"#0b7a5c":"#e07b00";
+    meter.innerHTML=`<div style="width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(${color} ${pct}%,#e6e8f5 0)"><div style="width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:700;color:${color}">${pass}/${total}</div></div>`;
+    if(total===3&&pass===3) for(let i=0;i<90;i++){
+      const p=document.createElement("i");
+      p.style.cssText=`position:fixed;top:-12px;left:${Math.random()*100}vw;width:9px;height:14px;z-index:99;pointer-events:none;background:hsl(${Math.random()*360},85%,55%)`;
+      document.body.appendChild(p);
+      p.animate([{transform:"none"},{transform:`translateY(105vh) rotate(${Math.random()*720}deg)`}],{duration:1500+Math.random()*1500,fill:"forwards"}).onfinish=()=>p.remove();
+    }
+  });
+  $("process").addEventListener("click",()=>meter.textContent="");
+  $("lang").addEventListener("click",()=>meter.textContent="");
+})();
