@@ -17,3 +17,6 @@ Open `index.html` in a browser. PDF reading needs internet.
 
 ## Limits
 Level 1 only (keyword and section index, no LLM). Uploaded documents are not translated; their text is shown as written. Scanned PDFs are not supported. Demo schemes are fictional.
+- Action plan built from the document
+- "Explain in simple words" view
+- Share the key points on WhatsApp
