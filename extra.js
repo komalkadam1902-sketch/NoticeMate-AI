@@ -32,4 +32,28 @@ function draw(){
 }
 const before=summary;
 summary=()=>{before();draw();};
+})();(()=>{
+  const css=document.createElement("style");
+  css.textContent=`
+  #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:20px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0f0c29,#4a35d1,#d6337c);transition:opacity .6s,transform .6s}
+  #splash>*{animation:up .7s ease both}
+  #splash .icon{font-size:5rem;animation:spinin 1s ease both}
+  #splash .name{font-size:clamp(2.2rem,9vw,4.5rem);font-weight:800;animation-delay:.3s}
+  #splash .tag{font-size:1.2rem;animation-delay:.6s}
+  #splash .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation-delay:.9s}
+  #splash .badges span{border:1px solid #fff8;border-radius:30px;padding:6px 16px}
+  #splash .by{font-size:1.1rem;color:#ffd166;font-weight:700;animation-delay:1.2s}
+  #splash .bar{width:220px;height:6px;border-radius:6px;background:#fff3;overflow:hidden}
+  #splash .bar i{display:block;height:100%;background:#ffd166;animation:fill 3.5s linear both}
+  @keyframes up{from{opacity:0;transform:translateY(30px)}}
+  @keyframes spinin{from{opacity:0;transform:scale(0) rotate(-360deg)}}
+  @keyframes fill{from{width:0}to{width:100%}}`;
+  document.head.appendChild(css);
+  const splash=document.createElement("div");
+  splash.id="splash";
+  splash.innerHTML='<div class="icon">📜</div><div class="name">NoticeMate AI</div><div class="tag">Long notice. Simple answer.</div><div class="badges"><span>✅ Eligibility</span><span>📄 Documents</span><span>⏳ Deadline</span></div><div class="by">Made by Komal Kadam</div><div class="bar"><i></i></div>';
+  document.body.appendChild(splash);
+  const close=()=>{splash.style.opacity=0;splash.style.transform="scale(1.1)";setTimeout(()=>splash.remove(),600);};
+  splash.onclick=close;
+  setTimeout(close,3500);
 })();
