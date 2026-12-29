@@ -41,3 +41,16 @@ Grant of Rs. 120000 in three instalments. || तीन किस्तों म
 Last date to apply is 28 February 2027. || अंतिम तारीख 28 फरवरी 2027 है।
 Official portal: https://housing.example.in || आधिकारिक पोर्टल: https://housing.example.in`
 };
+
+SCHEMES["PM-KISAN"]=`Scheme: PM Kisan Samman Nidhi (PM-KISAN)
+Department: Department of Agriculture and Farmers Welfare, Government of India
+1. Eligibility
+Farmer families owning cultivable land recorded in their name are eligible.
+Income tax payers, institutional landholders, most government employees and pensioners with Rs. 10000 or more per month are not eligible.
+2. Documents Required
+Aadhaar card, land record (7/12), Aadhaar linked bank account, mobile number.
+3. Benefits
+Benefit of Rs. 6000 per year in three instalments. e-KYC is compulsory.
+4. Application
+Official portal: https://pmkisan.gov.in
+Information checked in December 2026. Confirm on the official portal.`;

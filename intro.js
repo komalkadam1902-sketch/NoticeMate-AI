@@ -40,7 +40,7 @@ function draw(){
   const info=[["🎓",say("Student scholarship","छात्रवृत्ति")],["☀️",say("Farmer solar pump","किसान सोलर पंप")],["🏠",say("Housing grant","आवास अनुदान")]];
   Object.keys(SCHEMES).forEach((name,i)=>{
     const b=el("button","",cards);
-    el("span",info[i][0],b);b.append(info[i][1]+" →");
+    const x=info[i]||["\ud83c\udf3e",name];el("span",x[0],b);b.append(x[1]+" →");
     b.onclick=()=>{
       $("scheme").value=name;$("scheme").onchange();$("process").click();
       setTimeout(()=>$("results").scrollIntoView({behavior:"smooth"}),750);
